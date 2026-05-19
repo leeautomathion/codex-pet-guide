@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>用一張照片做出 Codex 像素寵物</title>
+  <title>Codex Pet 操作指南</title>
   <meta name="description" content="用 CodingPets 把自己的照片變成 Codex 桌面寵物，包含 Windows 與 Mac 安裝步驟。" />
   <style>
     :root {
@@ -125,24 +125,23 @@
       text-align: center;
     }
 
-    .pet {
-      width: min(260px, 70%);
-      image-rendering: pixelated;
-      margin: 12px auto;
-      display: block;
-    }
-
     .placeholder {
       min-height: 260px;
       display: grid;
       place-items: center;
-      background: linear-gradient(45deg, #eee 25%, transparent 25%), linear-gradient(-45deg, #eee 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #eee 75%), linear-gradient(-45deg, transparent 75%, #eee 75%);
+      padding: 28px;
+      background:
+        linear-gradient(45deg, #eee 25%, transparent 25%),
+        linear-gradient(-45deg, #eee 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #eee 75%),
+        linear-gradient(-45deg, transparent 75%, #eee 75%);
       background-size: 24px 24px;
       background-position: 0 0, 0 12px, 12px -12px, -12px 0;
       border-radius: 14px;
       border: 2px dashed #bbb;
       color: var(--muted);
-      font-weight: 800;
+      font-weight: 900;
+      text-align: center;
     }
 
     section {
@@ -202,6 +201,7 @@
       font-size: 14px;
       line-height: 1.5;
       margin-top: 12px;
+      white-space: pre-wrap;
     }
 
     .split {
@@ -215,6 +215,80 @@
       border-left: 8px solid var(--accent);
     }
 
+    .screen-box {
+      border: 3px solid var(--line);
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      margin-top: 16px;
+    }
+
+    .screen-mock {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      background: #a78bf2;
+      border-radius: 14px;
+      padding: 16px;
+      border: 2px solid var(--line);
+    }
+
+    .mock-panel {
+      background: #fffaf2;
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      min-height: 210px;
+    }
+
+    .upload-zone {
+      height: 120px;
+      border: 2px dashed var(--line);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .style-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .style-pill {
+      border: 2px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 10px;
+      font-size: 13px;
+      background: white;
+    }
+
+    .style-pill.active {
+      background: var(--accent);
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .preview-cell {
+      height: 56px;
+      border: 2px solid var(--line);
+      border-radius: 10px;
+      background: white;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
     footer {
       padding: 40px 0 60px;
       color: var(--muted);
@@ -222,7 +296,7 @@
     }
 
     @media (max-width: 820px) {
-      .hero, .split, .grid {
+      .hero, .split, .grid, .screen-mock {
         grid-template-columns: 1fr;
       }
 
@@ -238,14 +312,14 @@
     }
   </style>
 </head>
+
 <body>
   <header class="wrap">
     <div class="nav">
       <div class="brand">
         <span class="dot">CP</span>
-        <span>Codex Pet 懶人包</span>
+        <span>Codex Pet 操作指南</span>
       </div>
-      <span class="note">留言「寵物」索取完整教學</span>
     </div>
   </header>
 
@@ -254,7 +328,7 @@
       <div>
         <h1>用一張照片，做出你的 Codex 像素寵物</h1>
         <p class="lead">
-          這份懶人包會帶你用 CodingPets 把自己的照片變成 Codex 桌面寵物，並完成 Windows / Mac 安裝。
+          這份指南會帶你用 CodingPets 把自己的照片變成 Codex 桌面寵物，並完成 Windows / Mac 安裝。
         </p>
         <div class="cta-row">
           <a class="btn" href="https://www.codingpets.dev/" target="_blank" rel="noreferrer">打開 CodingPets</a>
@@ -264,14 +338,50 @@
 
       <div class="pet-card">
         <div class="placeholder">
-          把你的寵物截圖放這裡
+          上傳照片與選擇風格畫面
         </div>
-        <p class="note">之後可替換成你的 Codex 寵物 GIF 或截圖。</p>
+        <p class="note">建議放 CodingPets 的上傳畫面截圖，讓讀者知道要從哪裡開始。</p>
       </div>
     </section>
 
     <section>
-      <h2 class="section-title">先看完整流程</h2>
+      <h2 class="section-title">先從這個畫面開始</h2>
+      <p class="lead">
+        打開 CodingPets 後，先上傳照片，再從下方風格選項選擇 Pixel Pet。右側會顯示預覽與 9 組動作格。
+      </p>
+
+      <div class="screen-box">
+        <div class="screen-mock">
+          <div class="mock-panel">
+            <div class="upload-zone">上傳一張寵物照片<br />JPG / PNG / WebP</div>
+            <div class="style-grid">
+              <div class="style-pill active">像素寵物</div>
+              <div class="style-pill">軟貼紙</div>
+              <div class="style-pill">復古終端</div>
+              <div class="style-pill">動漫吉祥物</div>
+              <div class="style-pill">低多邊形 3D</div>
+              <div class="style-pill">網路科技</div>
+            </div>
+          </div>
+          <div class="mock-panel">
+            <div class="preview-grid">
+              <div class="preview-cell">Source</div>
+              <div class="preview-cell">Pixel Pet</div>
+              <div class="preview-cell">01</div>
+              <div class="preview-cell">02</div>
+              <div class="preview-cell">03</div>
+              <div class="preview-cell">04</div>
+              <div class="preview-cell">05</div>
+              <div class="preview-cell">06</div>
+              <div class="preview-cell">09</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">完整流程</h2>
       <div class="grid">
         <div class="card">
           <span class="step">01</span>
@@ -369,15 +479,6 @@ Mac:
           <h3>安裝後要重開 Codex</h3>
           <p>如果設定裡看不到新寵物，先完全重開 Codex 再檢查。</p>
         </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="card">
-        <h2 class="section-title">想拿更多 AI 工作流教學？</h2>
-        <p>
-          這份教學適合放在 ManyChat 或 Ghost Guide。你可以在 Reels 裡請觀眾留言「寵物」，再把這個頁面連結傳給他。
-        </p>
       </div>
     </section>
   </main>
